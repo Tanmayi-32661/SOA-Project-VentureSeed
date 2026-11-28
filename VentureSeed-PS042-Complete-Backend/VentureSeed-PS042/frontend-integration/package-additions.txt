@@ -1,0 +1,18 @@
+Install in the existing React/Vite frontend:
+
+npm install @stomp/stompjs
+
+Add:
+VITE_API_BASE_URL=http://localhost:8080
+
+Then replace src/api/base44Client.js with the adapter in this folder.
+
+For true live updates in CampaignDetails, import:
+import { subscribeToCampaign } from "@/realtime";
+
+and subscribe inside useEffect:
+const unsub = subscribeToCampaign(id, event => {
+  loadCampaign();
+  loadContributions();
+});
+return () => unsub();

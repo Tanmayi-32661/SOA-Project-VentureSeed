@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS venture_auth;
+CREATE DATABASE IF NOT EXISTS venture_campaign;
+CREATE DATABASE IF NOT EXISTS venture_contribution;
+CREATE DATABASE IF NOT EXISTS venture_payment;

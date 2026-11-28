@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "VentureSeed PS042",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "campaignId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register Creator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"creator@example.com\", \"password\": \"Password123!\", \"fullName\": \"Demo Creator\", \"phone\": \"9999999999\", \"role\": \"CREATOR\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register"
+        }
+      }
+    },
+    {
+      "name": "Register Backer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"backer@example.com\", \"password\": \"Password123!\", \"fullName\": \"Demo Backer\", \"phone\": \"8888888888\", \"role\": \"BACKER\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"creator@example.com\", \"password\": \"Password123!\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login"
+        }
+      }
+    },
+    {
+      "name": "Create Campaign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Build Rural Digital Classroom\", \"shortDescription\": \"A community-funded education campaign\", \"description\": \"Provide digital learning equipment to rural schools.\", \"category\": \"Education\", \"location\": \"Andhra Pradesh\", \"creatorName\": \"Demo Creator\", \"targetAmount\": 100000, \"minimumContribution\": 100, \"endDate\": \"2026-12-31T23:59:59\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/campaigns"
+        }
+      }
+    },
+    {
+      "name": "List Campaigns",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/campaigns?sort=funded"
+        }
+      }
+    },
+    {
+      "name": "Contribute",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"campaignId\": 1, \"amount\": 500, \"paymentMethod\": \"UPI\", \"backerName\": \"Demo Backer\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contributions"
+        }
+      }
+    },
+    {
+      "name": "Campaign Contributions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/contributions/campaign/{{campaignId}}"
+        }
+      }
+    }
+  ]
+}

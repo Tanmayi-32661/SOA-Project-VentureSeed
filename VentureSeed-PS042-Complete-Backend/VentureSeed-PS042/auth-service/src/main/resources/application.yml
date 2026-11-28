@@ -1,0 +1,25 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: AUTH-SERVICE
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/venture_auth?createDatabaseIfNotExist=true&serverTimezone=Asia/Kolkata}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration-ms: 86400000
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
