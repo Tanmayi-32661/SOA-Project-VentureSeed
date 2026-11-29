@@ -15,6 +15,15 @@ npm run dev
 
 Open the Vite URL shown by the terminal.
 
+## Docker
+
+The `Dockerfile` builds the Vite app and serves it with Nginx on port `10000`.
+Set the `VITE_API_BASE_URL` Docker build argument to the public HTTPS URL of
+the deployed API Gateway; Vite embeds this value in the frontend at build time.
+The Nginx configuration falls back to `index.html` for client-side routes.
+The repository-root `render.yaml` configures this build argument from the
+deployed gateway URL when deploying through Render Blueprints.
+
 ## Load balancing
 
 The browser distributes API requests round-robin across the configured API

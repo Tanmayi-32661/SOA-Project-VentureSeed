@@ -1,0 +1,189 @@
+services:
+  - type: pserv
+    name: ventureseed-eureka
+    runtime: docker
+    plan: starter
+    region: oregon
+    rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/eureka-server
+    envVars:
+      - key: PORT
+        value: "8761"
+
+  - type: pserv
+    name: ventureseed-auth
+    runtime: docker
+    plan: starter
+    region: oregon
+    rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/auth-service
+    envVars:
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: pserv
+          name: ventureseed-eureka
+          property: host
+      - key: DB_HOST
+        fromDatabase:
+          name: ventureseed-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ventureseed-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ventureseed-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ventureseed-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ventureseed-db
+          property: password
+      - fromGroup: ventureseed-secrets
+
+  - type: pserv
+    name: ventureseed-campaign
+    runtime: docker
+    plan: starter
+    region: oregon
+    rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/campaign-service
+    envVars:
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: pserv
+          name: ventureseed-eureka
+          property: host
+      - key: DB_HOST
+        fromDatabase:
+          name: ventureseed-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ventureseed-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ventureseed-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ventureseed-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ventureseed-db
+          property: password
+      - fromGroup: ventureseed-secrets
+
+  - type: pserv
+    name: ventureseed-contribution
+    runtime: docker
+    plan: starter
+    region: oregon
+    rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/contribution-service
+    envVars:
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: pserv
+          name: ventureseed-eureka
+          property: host
+      - key: DB_HOST
+        fromDatabase:
+          name: ventureseed-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ventureseed-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ventureseed-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ventureseed-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ventureseed-db
+          property: password
+      - fromGroup: ventureseed-secrets
+
+  - type: pserv
+    name: ventureseed-payment
+    runtime: docker
+    plan: starter
+    region: oregon
+    rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/payment-service
+    envVars:
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: pserv
+          name: ventureseed-eureka
+          property: host
+      - key: DB_HOST
+        fromDatabase:
+          name: ventureseed-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ventureseed-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ventureseed-db
+          property: database
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ventureseed-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ventureseed-db
+          property: password
+      - fromGroup: ventureseed-secrets
+
+  - type: web
+    name: ventureseed-api
+    runtime: docker
+    plan: starter
+    region: oregon
+    rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/api-gateway
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: pserv
+          name: ventureseed-eureka
+          property: host
+      - fromGroup: ventureseed-secrets
+
+  - type: web
+    name: ventureseed-frontend
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: VentureSeed-Frontend
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: ventureseed-api
+          envVarKey: RENDER_EXTERNAL_URL
+
+databases:
+  - name: ventureseed-db
+    databaseName: ventureseed
+    plan: basic-256mb
+    region: oregon
+    ipAllowList: []
+
+envVarGroups:
+  - name: ventureseed-secrets
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: INTERNAL_SERVICE_TOKEN
+        generateValue: true
