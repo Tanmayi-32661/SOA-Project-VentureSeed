@@ -2,7 +2,7 @@ services:
   - type: pserv
     name: ventureseed-eureka
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/eureka-server
     envVars:
@@ -12,7 +12,7 @@ services:
   - type: pserv
     name: ventureseed-auth
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/auth-service
     envVars:
@@ -46,7 +46,7 @@ services:
   - type: pserv
     name: ventureseed-campaign
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/campaign-service
     envVars:
@@ -80,7 +80,7 @@ services:
   - type: pserv
     name: ventureseed-contribution
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/contribution-service
     envVars:
@@ -114,7 +114,7 @@ services:
   - type: pserv
     name: ventureseed-payment
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/payment-service
     envVars:
@@ -148,7 +148,7 @@ services:
   - type: web
     name: ventureseed-api
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     rootDir: VentureSeed-PS042-Complete-Backend/VentureSeed-PS042/api-gateway
     healthCheckPath: /actuator/health
