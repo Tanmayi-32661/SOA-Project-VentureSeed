@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: ventureseed-frontend-free
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: VentureSeed-Frontend
